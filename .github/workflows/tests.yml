@@ -1,0 +1,20 @@
+name: Replay damage experiments
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+      - run: uv run --locked pytest -q
+      - run: uv run --locked python -m analysis.orders
+      - run: uv run --locked python -m analysis.repair
+      - run: uv run --locked python -m analysis.charts
+      - run: git diff --exit-code -- 'results/*.csv'
