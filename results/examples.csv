@@ -1,0 +1,4 @@
+base,armor,limit,critical,faulty,detected,missed
+12,0,25,False,118,0,118
+12,5,25,True,118,110,8
+12,5,16,True,118,118,0

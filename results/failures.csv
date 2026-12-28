@@ -1,0 +1,5 @@
+order,isolate,stats_calls,outcome
+display stats,False,0,propagated
+display stats,True,1,recorded display
+stats display,False,1,propagated
+stats display,True,1,recorded display
