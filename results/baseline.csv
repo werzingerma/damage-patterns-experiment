@@ -1,0 +1,5 @@
+design,checks,mismatches
+A,17050,0
+B,17050,0
+C canonical,17050,0
+B swapped (final only),17050,9940
